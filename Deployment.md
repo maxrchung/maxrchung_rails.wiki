@@ -1,13 +1,13 @@
 ```bash
-# Build image. Note that `.dockerignore` ignores the `.git` files to reduce space.
+# Build Docker image. Note that `.dockerignore` ignores the `.git` files to reduce space.
 docker build -t maxrchung/maxrchung-rails .
 
-# Push image
+# Push image to DockerHub
 docker push maxrchung/maxrchung-rails
 
-# Kubernetes contexts
+# Get Kubernetes contexts
 kubectl config get-contexts 
 
-# Helm deploy
+# Deploy Helm chart
 helm install maxrchung-rails .
 ```
