@@ -10,7 +10,7 @@ docker build -t maxrchung/maxrchung-rails .
 docker push maxrchung/maxrchung-rails
 ```
 
-3. Local helm deploy
+3. Helm deploy
 
 ```
 helm install maxrchung-rails .
