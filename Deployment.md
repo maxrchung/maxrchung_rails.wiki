@@ -10,4 +10,7 @@ kubectl config get-contexts
 
 # Deploy Helm chart
 helm install maxrchung-rails .
+
+# Set hostpath
+https://stackoverflow.com/questions/31995584/kubernetes-volume-hostpath
 ```
