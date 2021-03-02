@@ -19,7 +19,7 @@ helm repo update
 helm install ingress ingress-nginx/ingress-nginx
 
 # Check that ingress is running
-POD_NAME=$(kubectl get pods -l app.kubernetes.io/name=ingress -o jsonpath='{.items[0].metadata.name}')
+POD_NAME=$(kubectl get pods -l app.kubernetes.io/name=ingress-nginx -o jsonpath='{.items[0].metadata.name}')
 kubectl exec -it $POD_NAME -- /nginx-ingress-controller --version
 
 # Deploy Helm chart
