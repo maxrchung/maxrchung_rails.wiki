@@ -7,13 +7,20 @@ docker build -t maxrchung/maxrchung-rails .
 # Push image to DockerHub
 docker push maxrchung/maxrchung-rails
 
+# Get Kubernetes contexts
+kubectl config get-contexts
+
+# Use local Kubernetes context
+kubectl config use-context docker-desktop
+
 # Install ingress controller
 helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
 helm repo update
-helm install ingress-nginx ingress-nginx/ingress-nginx
+helm install ingress ingress-nginx/ingress-nginx
 
-# Get Kubernetes contexts
-kubectl config get-contexts
+# Check that ingress is running
+POD_NAME=$(kubectl get pods -l app.kubernetes.io/name=ingress -o jsonpath='{.items[0].metadata.name}')
+kubectl exec -it $POD_NAME -- /nginx-ingress-controller --version
 
 # Deploy Helm chart
 helm install maxrchung-rails .
