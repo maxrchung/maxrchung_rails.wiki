@@ -27,6 +27,8 @@ helm install maxrchung-rails . --set local=true --set hostPath="C:\\Users\\Wax C
 
 # Production Helm deploy
 helm install maxrchung-rails .
+helm upgrade maxrchung-rails .
+helm uninstall maxrchung-rails
 
 # Set hostpath https://stackoverflow.com/questions/31995584/kubernetes-volume-hostpath
 
