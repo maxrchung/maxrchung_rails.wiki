@@ -23,7 +23,11 @@ POD_NAME=$(kubectl get pods -l app.kubernetes.io/name=ingress-nginx -o jsonpath=
 kubectl exec -it $POD_NAME -- /nginx-ingress-controller --version
 
 # Local Helm deploy
-helm install maxrchung-rails . --set local=true --set hostPath="C:\\Users\\Wax Chug da Gwad\\Desktop\\maxrchung_rails"
+helm install maxrchung-rails . --set local=true --set hostPath="/run/desktop/mnt/host/c/Users/Wax Chug da Gwad/Desktop/maxrchung_rails"
+
+# Shell into local node to troubleshoot host path
+docker run -it --rm --privileged --pid=host justincormack/nsenter1
+cd "/run/desktop/mnt/host/c/Users/Wax Chug da Gwad/Desktop/maxrchung_rails"
 
 # Production Helm deploy
 helm install maxrchung-rails .
