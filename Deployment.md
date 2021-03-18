@@ -24,6 +24,7 @@ kubectl exec -it $POD_NAME -- /nginx-ingress-controller --version
 
 # Local Helm deploy
 cd helm
+# Path is kind of messed up I think because of how WSL 2 works
 helm install maxrchung-rails . --set local=true --set hostPath="/run/desktop/mnt/host/c/Users/Wax Chug da Gwad/Desktop/maxrchung_rails"
 helm upgrade maxrchung-rails . --set local=true --set hostPath="/run/desktop/mnt/host/c/Users/Wax Chug da Gwad/Desktop/maxrchung_rails"
 helm uninstall maxrchung-rails
@@ -34,10 +35,8 @@ cd "/run/desktop/mnt/host/c/Users/Wax Chug da Gwad/Desktop/maxrchung_rails"
 
 # Production Helm deploy
 cd helm
-helm install maxrchung-rails .
-helm upgrade maxrchung-rails .
+helm install maxrchung-rails . --set local=false
+helm upgrade maxrchung-rails . --set local=false
 helm uninstall maxrchung-rails
-
-# Set hostpath https://stackoverflow.com/questions/31995584/kubernetes-volume-hostpath
 
 ```
