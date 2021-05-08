@@ -1,5 +1,6 @@
 ```bash
 # Install Docker Desktop with Kubernetes
+# Install Helm
 
 # Build Docker image. Note that `.dockerignore` ignores the `.git` files to reduce space.
 docker build -t maxrchung/maxrchung-rails .
